@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container1">
+            <nav>
+                <div class="logo">IntelliShelf</div>
+
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#top50">Top 50</a></li>
+                    <li><a href="/recommend">Recommend</a></li>
+                    <li><a href="/#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container2">
+            <div class="hero-content">
+                <h1>Discover Your Next Great Read</h1>
+                <p>Smart Book Recommendations Powered by Machine Learning</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOP 50 SECTION -->
+    <section class="main-header" id="top50">
+        <h2>Top 50 Books</h2>
+        <p class="subtitle">Curated Book Recommendations</p>
+    </section>
+    <div class="book-grid">
+        {% for book in books %}
+        <div class="book-card">
+            <img src="{{ book['Image-URL-L'] }}" alt="Book Cover">
+
+            <div class="overlay">
+                <h3>{{ book['Book-Title'] }}</h3>
+                <p class="author">{{ book['Book-Author'] }}</p>
+
+                <div class="meta">
+                    <span class="rating">⭐ {{ "%.2f"|format(book['Avg-Book-Rating']) }}</span>
+                    <span class="votes">{{ book['TotalRating'] }} votes</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+<section class="about-section" id="about">
+    <div class="about-container">
+        <h2>About IntelliShelf</h2>
+
+        <p class="about-intro">
+            IntelliShelf is a machine learning powered book recommendation system 
+            designed to help readers discover their next great read effortlessly.
+        </p>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <h3> Smart Recommendations</h3>
+                <p>
+                    Uses collaborative filtering techniques to suggest books
+                    based on user behavior and rating similarity.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Data-Driven Approach</h3>
+                <p>
+                    Built using real-world book datasets with feature engineering,
+                    similarity matrices, and optimized recommendation logic.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Designed for Readers</h3>
+                <p>
+                    A clean and minimal interface focused on helping users
+                    explore curated Top 50 books and personalized suggestions.
+                </p>
+            </div>
+        </div>
+
+        <p class="about-footer">
+            Built as a full-stack machine learning project integrating
+            data processing, model development, and responsive frontend design.
+        </p>
+    </div>
+</section>
+</body>
+</html>
